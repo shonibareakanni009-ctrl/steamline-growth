@@ -18,7 +18,7 @@ if (menuButton && navigation) {
 const currentPath = window.location.pathname.replace(/index\.html$/, '').replace(/\/$/, '') || '/';
 document.querySelectorAll('.main-nav a[data-route]').forEach((link) => {
   const route = link.getAttribute('data-route').replace(/\/$/, '') || '/';
-  if (route === currentPath) link.setAttribute('aria-current', 'page');
+  if (route === currentPath || (route !== '/' && currentPath.startsWith(`${route}/`))) link.setAttribute('aria-current', 'page');
 });
 
 const inquiryForm = document.querySelector('#inquiry-form');
